@@ -39,7 +39,7 @@
 ### 1. Lighthouse PWA Audit
 ```bash
 # Install Lighthouse CLI (if not already installed)
-npm install -g lighthouse
+pnpm add -g lighthouse
 
 # Run PWA audit
 lighthouse http://localhost:8080 --only-categories=pwa --chrome-flags="--headless"
@@ -162,17 +162,20 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v2
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v4
       - name: Setup Node.js
         uses: actions/setup-node@v2
         with:
           node-version: '16'
+          cache: pnpm
       - name: Install dependencies
-        run: npm install
+        run: pnpm install --frozen-lockfile
       - name: Build PWA
-        run: npm run build
+        run: pnpm build
       - name: Test PWA with Lighthouse
         run: |
-          npm install -g lighthouse
+          pnpm add -g lighthouse
           lighthouse http://localhost:8080 --only-categories=pwa --chrome-flags="--headless"
 ```
 
@@ -181,7 +184,7 @@ jobs:
 ### 1. ngrok for Remote Access
 ```bash
 # Install ngrok
-npm install -g ngrok
+pnpm add -g ngrok
 
 # Start your local server
 ./test-pwa.sh

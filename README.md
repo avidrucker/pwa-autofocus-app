@@ -27,9 +27,9 @@ This app was carefully crafted to adhere as closely as possible to AutoFocus pri
 
 In the project directory, you can run:
 
-- `npm start`: Runs the app locally
-- `npm test`: Runs the test suites
-- `npm run build`: Creates a hostable production build of AutoFocus
+- `pnpm start`: Runs the app locally
+- `pnpm test`: Runs the test suites
+- `pnpm build`: Creates a hostable production build of AutoFocus
 
 ## Tech Stack
 
